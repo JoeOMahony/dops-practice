@@ -7,5 +7,5 @@ nodes:
         reelbase-data: "true"
     extraMounts:
       - hostPath: /workspaces/dops-practice/reelbase/data
-        containerPath: /mnt/mongo-data
+        containerPath: /mnt/reelbase-data
   - role: worker
