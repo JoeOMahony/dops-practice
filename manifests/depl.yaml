@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reelbase-depl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: reelbase-admin-pod
+  template:
+    metadata:
+      labels:
+        app: reelbase-admin-pod
+    spec:
+      containers:
+      - image: mongo-express:1.0.2
+        name: express
+        env:
+        - name: ME_CONFIG_MONGODB_ADMINUSERNAME
+          value: "reeladmin"
+        - name: ME_CONFIG_MONGODB_ADMINPASSWORD
+          value: "reelpass2026"
+        - name: ME_CONFIG_MONGODB_SERVER
+          value: "reelbase-db-0.reelbase-db-svc"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reelbase-admin-svc
+spec:
+  ports:
+  - port: 8081
+    protocol: TCP
+    targetPort: 8081
+  selector:
+    app: reelbase-admin-pod
