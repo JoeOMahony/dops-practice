@@ -4,7 +4,7 @@ nodes:
   - role: control-plane
   - role: worker
     labels:
-        mongo-data: "true"
+        reelbase-data: "true"
     extraMounts:
       - hostPath: /workspaces/dops-practice/reelbase/data
         containerPath: /mnt/mongo-data
